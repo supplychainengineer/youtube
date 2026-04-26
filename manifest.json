@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Learning Filter",
+  "version": "1.0.0",
+  "description": "Filter YouTube by channels and topics, then review what you learned each day.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
