@@ -1,0 +1,12 @@
+{
+  "name": "intent-youtube-learning",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A build-free Manifest V3 Chrome extension for intentional learning.",
+  "scripts": {
+    "test": "node tests/engine.test.cjs && node tests/background.test.cjs",
+    "test:browser": "node tests/browser.cjs && node tests/content.browser.cjs",
+    "check": "node --check background.js && node --check learning-engine.js && node --check app.js && node --check popup.js && node --check content.js"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

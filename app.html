@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Intent — Your learning space</title><link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="app.html" aria-label="Intent home"><span class="brand-icon" aria-hidden="true">i</span>intent<span class="brand-dot">.</span></a>
+    <nav aria-label="Main"><button class="nav-button active" data-view="learn">Learning space</button><button class="nav-button" data-view="focus">Focus mode</button><button class="nav-button" data-view="settings">Connections <span class="connection-dot" id="connection-dot"></span></button></nav>
+    <span class="top-note">Less scrolling. More understanding.</span>
+  </header>
+  <main>
+    <section id="view-learn" class="view">
+      <div class="page-heading"><p class="eyebrow">YOUR CURIOSITY, WITH A DIRECTION</p><h1>A little intention.<br>A lot more understanding.</h1><p>You bring the curiosity. We’ll help you find where to start.</p></div>
+      <div id="interview-layout" class="interview-layout">
+        <section class="coach-card" aria-labelledby="coach-title">
+          <div class="card-topline"><span class="coach-label"><span class="spark" aria-hidden="true">✳</span> YOUR LEARNING GUIDE</span><span id="step-count">01 / 04</span></div>
+          <div class="step-track" aria-label="Interview progress"><span class="current"></span><span></span><span></span><span></span></div>
+          <div id="coach-recap" class="recap" hidden></div>
+          <form id="interview-form">
+            <div id="question-area"></div>
+            <p id="form-error" class="error" role="alert"></p>
+            <div class="form-actions"><button id="back-button" class="text-button" type="button" hidden>← Back</button><span class="spacer"></span><button id="continue-button" class="button primary" type="submit">Let’s find your starting point <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <div class="card-footer"><span class="tiny-lock" aria-hidden="true">◈</span> Your goals stay on this device. You choose what to connect.</div>
+        </section>
+        <aside class="starting-card">
+          <div class="orbit-art" aria-hidden="true"><span class="orbit one"></span><span class="orbit two"></span><span class="orbit-center">✳</span><span class="orbit-point a"></span><span class="orbit-point b"></span><span class="orbit-caption">a clearer path forward</span></div>
+          <p class="eyebrow">MADE FOR YOUR STARTING POINT</p><h2>Not another<br>endless playlist.</h2><p>A thoughtful path from “I’m stuck” to “I get it.”</p>
+          <ol class="benefits"><li><span>01</span><div><strong>Start with what you know</strong><p>Your level, your gaps, your pace.</p></div></li><li><span>02</span><div><strong>Find the right next lesson</strong><p>Foundations before the tricky stuff.</p></div></li><li><span>03</span><div><strong>Stay with your intention</strong><p>A quieter YouTube. A visible finish line.</p></div></li></ol>
+        </aside>
+      </div>
+      <section id="building-state" class="building-state" hidden aria-live="polite"><div class="spinner"></div><p class="eyebrow">CONNECTING THE DOTS</p><h2>Giving your curiosity a path.</h2><p id="building-detail">Starting with your foundations, then building toward your goal…</p></section>
+      <section id="path-section" hidden>
+        <div class="path-heading"><div><p class="eyebrow">ONE LESSON AT A TIME</p><h2 id="path-title"></h2><p id="path-subtitle"></p></div><button class="button secondary" id="edit-goal">Edit learning goal ↗</button></div>
+        <div id="plan-notice" class="notice" role="status"></div>
+        <div class="path-toolbar"><div><strong id="progress-text"></strong><div class="progress-track"><span id="progress-fill"></span></div></div><button class="text-button" id="ranking-toggle" aria-expanded="false" aria-controls="ranking-explanation">How are lessons chosen? ⓘ</button></div>
+        <div id="ranking-explanation" class="explanation" hidden>Lesson order follows foundations → understanding → practice. With YouTube connected, video scores combine topic relevance, engagement counts, teaching cues in titles, and length. Counts can be missing or manipulated. These are discovery signals, not verified expertise or an assessment of accuracy. Comments are counted, not read. Without a connection, links open targeted searches; no videos or scores are invented.</div>
+        <div id="stages" class="stages"></div>
+        <div class="path-bottom"><span>Understanding is the goal. Finishing is just a signal.</span><button class="text-button" id="start-over">Start a different path →</button></div>
+      </section>
+    </section>
+    <section id="view-focus" class="view narrow-view" hidden>
+      <p class="eyebrow">MAKE ROOM TO UNDERSTAND</p><h1>A quieter place<br>to learn.</h1><p class="intro">Keep the lesson. Lose the rabbit holes. Changes apply to open YouTube tabs.</p>
+      <div class="settings-card"><label class="toggle-row master"><span><strong>Focus mode</strong><small>Your distraction controls, all in one switch.</small></span><input type="checkbox" id="focus-enabled" role="switch"></label><div id="focus-controls"></div></div>
+      <p class="muted footnote">Focus controls apply on youtube.com. The video player and search stay available. YouTube layout changes can affect individual controls.</p>
+    </section>
+    <section id="view-settings" class="view narrow-view" hidden>
+      <p class="eyebrow">YOUR SPACE, YOUR CHOICE</p><h1>A little more<br>connected.</h1><p class="intro">Start without an account or key. Add optional connections when you want more.</p>
+      <form id="connections-form" class="settings-card">
+        <div class="connection-section"><span class="badge">VIDEO DISCOVERY</span><h2>YouTube Data API</h2><p>Get real video recommendations with views, likes, comment counts, and transparent ranking. Without a key, your path opens focused YouTube searches.</p><label for="youtube-key">YouTube API key <span id="youtube-key-status" class="key-status"></span></label><input id="youtube-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"><p class="field-help">Enable YouTube Data API v3 in your Google Cloud project. Search requests use your project’s quota. Use a dedicated key restricted to this API.</p><button class="text-button danger" id="remove-youtube" type="button">Remove saved YouTube key</button></div>
+        <div class="connection-section"><span class="badge">OPTIONAL AI PLANNING</span><h2>A more tailored curriculum</h2><p>Connect Claude to turn your background and struggles into more specific lesson stages. The guided interview and basic planner work without AI.</p><label for="anthropic-key">Anthropic API key <span id="anthropic-key-status" class="key-status"></span></label><input id="anthropic-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"><p class="field-help">When you build a path, your learning profile is sent to Anthropic. API usage may incur charges. Video discovery sends stage search terms to Google. Keys are stored in this browser’s extension storage, not synced or encrypted.</p><button class="text-button danger" id="remove-anthropic" type="button">Remove saved Anthropic key</button></div>
+        <p class="field-help">Saving a connection requests access only to its API host. Blank fields keep existing keys. Nothing is sent until you build a path.</p><p id="connection-status" role="status"></p><button class="button primary" type="submit">Save connections ↗</button>
+      </form>
+      <div class="privacy-note"><h3>A note on your data</h3><p>Your profile, preferences, and progress stay in local extension storage. We run no server and collect no analytics. Connected providers receive only the information described above. Keys are accessible to this extension; use keys you can revoke. Your YouTube watch history is not collected.</p><button class="text-button danger" id="clear-data">Clear learning profile & progress</button><p id="clear-status" role="status"></p></div>
+    </section>
+    <footer class="page-footer"><span class="footer-brand">intent.</span><span>Watch with purpose. Leave with something.</span><span>BUILT FOR THE CURIOUS</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

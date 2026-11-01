@@ -1,220 +1,66 @@
-/* ── Filter ──────────────────────────────────────────────────────────────── */
-.ytl-hidden { display: none !important; }
-
-/* ── Learning Panel ──────────────────────────────────────────────────────── */
-#ytl-panel {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 320px;
-  max-height: 70vh;
-  background: #0f0f0f;
-  border: 1px solid #3f3f3f;
-  border-radius: 14px;
-  z-index: 9000;
-  font-family: 'Roboto', Arial, sans-serif;
-  font-size: 13px;
-  color: #e8e8e8;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  display: flex;
-  flex-direction: column;
+/* Only classes owned by Intent change the YouTube page. Removing them restores it. */
+html.intent-hide-home ytd-browse[page-subtype="home"] #primary,
+html.intent-hide-home ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html.intent-hide-home ytd-browse[page-subtype="home"] #chips-wrapper {
+  display: none !important;
 }
 
-/* panel header */
-.ytl-ph {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 14px;
-  border-bottom: 1px solid #2a2a2a;
-  flex-shrink: 0;
-}
-.ytl-ph-icon { font-size: 16px; }
-.ytl-ph-title { flex: 1; font-weight: 600; font-size: 13px; }
-.ytl-ph-toggle {
-  background: none;
-  border: none;
-  color: #888;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-}
-.ytl-ph-toggle:hover { color: #fff; }
-
-/* panel body */
-.ytl-pb {
-  padding: 12px 14px;
-  overflow-y: auto;
-  flex: 1;
+html.intent-hide-related ytd-watch-flexy #related,
+html.intent-hide-related ytd-watch-flexy #secondary {
+  display: none !important;
 }
 
-/* states */
-.ytl-ps {
-  text-align: center;
-  padding: 18px 0;
-  color: #888;
-  font-size: 13px;
-}
-.ytl-muted { color: #555; }
-.ytl-err   { color: #ff6b6b; }
-
-/* section label */
-.ytl-slabel {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: #888;
-  margin-bottom: 8px;
+html.intent-hide-shorts ytd-shorts,
+html.intent-hide-shorts ytd-reel-shelf-renderer,
+html.intent-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.intent-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.intent-hide-shorts ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html.intent-hide-shorts ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html.intent-hide-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.intent-hide-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
 }
 
-/* notes */
-.ytl-notes {
-  margin: 0 0 4px;
-  padding-left: 16px;
-}
-.ytl-notes li {
-  margin-bottom: 6px;
-  line-height: 1.45;
-  color: #d0d0d0;
+html.intent-hide-comments ytd-comments,
+html.intent-hide-comments ytd-comments-header-renderer,
+html.intent-hide-end-screens .ytp-ce-element,
+html.intent-hide-end-screens .ytp-endscreen-content {
+  display: none !important;
 }
 
-/* panel quiz */
-.ytl-pq { margin-bottom: 14px; }
-.ytl-pq-text {
-  margin: 0 0 7px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-.ytl-pq-opts {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.ytl-popt {
-  background: #1e1e1e;
-  border: 1px solid #383838;
-  border-radius: 8px;
-  color: #d8d8d8;
-  padding: 6px 10px;
-  text-align: left;
-  cursor: pointer;
-  font-size: 12px;
-  line-height: 1.3;
-  transition: background 0.12s;
-}
-.ytl-popt:hover:not(:disabled) { background: #2a2a2a; }
-.ytl-popt:disabled              { cursor: default; }
-.ytl-popt.correct { background: #0d3b0d; border-color: #4caf50; color: #6fcf6f; }
-.ytl-popt.wrong   { background: #3b0d0d; border-color: #f44336; color: #f07070; }
-.ytl-popt.reveal  { border-color: #4caf50; color: #6fcf6f; }
-
-/* ── Daily Review Overlay ────────────────────────────────────────────────── */
-#ytl-review-overlay {
-  position: fixed;
-  inset: 0;
-  background: #090909;
-  z-index: 99999;
-  overflow-y: auto;
-  padding: 48px 20px 60px;
-  font-family: 'Roboto', Arial, sans-serif;
-  color: #e8e8e8;
+#intent-learning-dock {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 22px !important;
+  z-index: 2147483000 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.ytl-review-box {
-  max-width: 680px;
-  margin: 0 auto;
+#intent-home-guide {
+  position: fixed !important;
+  top: clamp(120px, 22vh, 230px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2000 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.ytl-review-h1 {
-  font-size: 30px;
-  font-weight: 800;
-  color: #fff;
-  margin: 0 0 6px;
-}
-.ytl-review-sub {
-  color: #777;
-  font-size: 14px;
-  margin: 0 0 36px;
-}
-.ytl-review-h2 {
-  font-size: 16px;
-  font-weight: 600;
-  color: #bbb;
-  margin: 0 0 16px;
-}
-.ytl-review-section { margin-bottom: 40px; }
+#intent-home-guide[hidden] { display: none !important; }
 
-/* video recap card */
-.ytl-video-card {
-  background: #161616;
-  border: 1px solid #2e2e2e;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 12px;
+/* Leave the player and its fullscreen controls unobstructed. */
+html:has(ytd-watch-flexy[fullscreen]) #intent-learning-dock,
+html:has(video:fullscreen) #intent-learning-dock {
+  display: none !important;
 }
-.ytl-vc-title   { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
-.ytl-vc-channel { color: #888; font-size: 12px; margin-bottom: 10px; }
-.ytl-vc-notes   { margin: 0; padding-left: 18px; }
-.ytl-vc-notes li { margin-bottom: 5px; line-height: 1.5; color: #c8c8c8; font-size: 13px; }
 
-/* review quiz card */
-.ytl-quiz-card {
-  background: #161616;
-  border: 1px solid #2e2e2e;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 14px;
+@media (max-width: 600px) {
+  #intent-learning-dock { right: 12px !important; bottom: 12px !important; }
+  #intent-home-guide { top: 130px !important; }
 }
-.ytl-qc-text {
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 1.4;
-  margin: 0 0 4px;
-}
-.ytl-qc-src {
-  color: #555;
-  font-size: 11px;
-  margin: 0 0 12px;
-}
-.ytl-qc-opts {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.ytl-qbtn {
-  background: #1e1e1e;
-  border: 1px solid #383838;
-  border-radius: 9px;
-  color: #d8d8d8;
-  padding: 10px 14px;
-  text-align: left;
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1.35;
-  transition: background 0.12s;
-}
-.ytl-qbtn:hover:not(:disabled) { background: #2a2a2a; }
-.ytl-qbtn:disabled              { cursor: default; }
-.ytl-qbtn.correct { background: #0d3b0d; border-color: #4caf50; color: #6fcf6f; }
-.ytl-qbtn.wrong   { background: #3b0d0d; border-color: #f44336; color: #f07070; }
-.ytl-qbtn.reveal  { border-color: #4caf50; color: #6fcf6f; }
-
-/* complete / start button */
-.ytl-start-btn {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  background: #ff0000;
-  color: #fff;
-  border: none;
-  border-radius: 28px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.15s;
-  letter-spacing: 0.01em;
-}
-.ytl-start-btn:hover:not(:disabled) { opacity: 0.88; }
-.ytl-start-btn:disabled             { opacity: 0.35; cursor: default; }
